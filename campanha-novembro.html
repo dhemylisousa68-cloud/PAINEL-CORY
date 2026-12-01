@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="_ds/cabral-sousa-design-system-21fef762-7461-4840-9cca-f59a9e245957/hub/tokens.css">
 <link rel="stylesheet" href="_ds/cabral-sousa-design-system-21fef762-7461-4840-9cca-f59a9e245957/portal/tokens.css">
 <link rel="stylesheet" href="_ds/cabral-sousa-design-system-21fef762-7461-4840-9cca-f59a9e245957/preview/_shared.css">
-<script src="base8339-nov.js?v=9"></script>
-<script src="base8339-cory-nov.js?v=9"></script>
+<script src="base8339-nov.js?v=10"></script>
+<script src="base8339-cory-nov.js?v=10"></script>
 <style>
   html { background: var(--cs-bg); }
   body { background: var(--cs-bg); color: var(--cs-fg); font-family: var(--cs-font-sans); font-size: 13px; margin: 0; }
@@ -34,7 +34,7 @@
     </div>
     <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
       <div style="color:#fff;font-size:17px;font-weight:900;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">CAMPANHA NOVEMBRO 2026 · POSITIVAÇÃO GOMAS E PASTILHAS ZERO</div>
-      <div style="color:rgba(255,255,255,.9);font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">8281 · gomas IceKiss em display e fracionado 40g + pastilhas zero, todos os times · 01/11 a 30/11/2026 · dados até 24/11 (25/11 parcial) · Somente RCAs de campo (lista de exclusão padrão)</div>
+      <div style="color:rgba(255,255,255,.9);font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">8281 · gomas IceKiss em display e fracionado 40g + pastilhas zero, todos os times · 01/11 a 30/11/2026 · CAMPANHA ENCERRADA em 30/11 · mês fechado · Somente RCAs de campo (lista de exclusão padrão)</div>
     </div>
   </div>
 
@@ -91,7 +91,7 @@
         </div>
         <div style="text-align:right;flex:none">
           <div style="font-size:36px;font-weight:900;color:var(--cs-red);font-variant-numeric:tabular-nums;line-height:1">{{ pctFmt }}</div>
-          <div style="font-size:10px;color:var(--cs-fg-muted);margin-top:4px">faltam {{ faltaFmt }} PDVs</div>
+          <div style="font-size:10px;color:var(--cs-fg-muted);margin-top:4px">encerrada · faltaram {{ faltaFmt }} PDVs</div>
         </div>
       </div>
       <div style="position:relative;height:16px;background:var(--cs-surface-alt);border:1px solid var(--cs-border);border-radius:8px;margin-top:14px;overflow:hidden">
@@ -99,7 +99,7 @@
         <div style="position:absolute;top:-2px;bottom:-2px;left:{{ barEsperado }};width:2px;background:var(--cs-fg)"></div>
       </div>
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:10px;color:var(--cs-fg-muted)">
-        <div>Marca preta = ritmo linear da meta até hoje ({{ esperadoFmt }} PDVs em {{ duFeitos }} de 19 dias úteis)</div>
+        <div>Campanha encerrada em 30/11 · 19 de 19 dias úteis · marca preta = meta</div>
         <div>Meta única da empresa · sem divisão por gerência ou RCA</div>
       </div>
       <sc-if value="{{ filtroAtivo }}" hint-placeholder-val="{{ false }}">
@@ -108,23 +108,31 @@
     </div>
 
     <sc-if value="{{ geral }}" hint-placeholder-val="{{ true }}">
-    <div style="border:2px solid var(--cs-bad);background:var(--cs-bad-bg);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:10px">
+    <div style="border:1px solid var(--cs-border);border-left:6px solid var(--cs-fg);background:var(--cs-surface);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 5px rgba(0,0,0,.07)">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
-        <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--cs-bad);font-weight:900;flex:1;min-width:0;line-height:1.4">⚠ ALERTA · RITMO MUITO ABAIXO DO NECESSÁRIO</div>
-        <div style="font-size:11px;font-weight:800;color:var(--cs-bad);white-space:nowrap">ritmo atual = {{ ritmoPctNec }} do necessário</div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--cs-fg);font-weight:900;flex:1;min-width:0;line-height:1.4">RESULTADO FINAL · CAMPANHA ENCERRADA EM 30/11</div>
+        <div style="font-size:11px;font-weight:800;color:var(--cs-fg-muted);white-space:nowrap">19 de 19 dias úteis · 8281 01/12 09:24</div>
       </div>
-      <div style="display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap">
+      <div style="display:flex;align-items:baseline;gap:8px 22px;flex-wrap:wrap">
         <div style="display:flex;align-items:baseline;gap:6px">
-          <div style="font-size:30px;font-weight:900;color:var(--cs-bad);font-variant-numeric:tabular-nums;line-height:1">{{ ritmoAtualFmt }}</div>
-          <div style="font-size:11px;font-weight:700;white-space:nowrap">PDVs/dia útil hoje</div>
+          <div style="font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1">{{ pdvAtual }}</div>
+          <div style="font-size:11px;font-weight:700;white-space:nowrap">PDVs finais</div>
         </div>
-        <div style="font-size:14px;font-weight:800;color:var(--cs-fg-muted)">contra</div>
+        <div style="font-size:14px;font-weight:800;color:var(--cs-fg-muted)">de</div>
         <div style="display:flex;align-items:baseline;gap:6px">
-          <div style="font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1">{{ ritmoNecFmt }}</div>
-          <div style="font-size:11px;font-weight:700;white-space:nowrap">PDVs/dia útil necessários</div>
+          <div style="font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1">{{ metaFmt }}</div>
+          <div style="font-size:11px;font-weight:700;white-space:nowrap">meta</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:6px">
+          <div style="font-size:30px;font-weight:900;color:var(--cs-red);font-variant-numeric:tabular-nums;line-height:1">{{ pctFmt }}</div>
+          <div style="font-size:11px;font-weight:700;white-space:nowrap">da meta</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:6px">
+          <div style="font-size:30px;font-weight:900;color:var(--cs-bad);font-variant-numeric:tabular-nums;line-height:1">{{ faltaFmt }}</div>
+          <div style="font-size:11px;font-weight:700;white-space:nowrap">PDVs faltaram</div>
         </div>
       </div>
-      <div style="font-size:12px;font-weight:700;line-height:1.5">No ritmo atual a campanha fecha novembro com cerca de {{ projFmt }} PDVs ({{ projPct }} da meta). {{ necFrase }}</div>
+      <div style="font-size:12px;font-weight:700;line-height:1.5">Média final de {{ ritmoAtualFmt }} PDVs novos por dia útil. A meta pedia 36,8 por dia útil.</div>
     </div>
 
     <div style="background:var(--cs-surface);border:1px solid var(--cs-border);border-left:4px solid var(--cs-red);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)">
@@ -216,7 +224,7 @@
     </div>
 
     <div style="background:var(--cs-surface);border:1px solid var(--cs-border);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.05)">
-      <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--cs-red);font-weight:700;border-bottom:2px solid var(--cs-red);padding-bottom:1px;display:inline-block;white-space:nowrap">RITMO · DIAS ÚTEIS DE NOVEMBRO</div>
+      <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--cs-red);font-weight:700;border-bottom:2px solid var(--cs-red);padding-bottom:1px;display:inline-block;white-space:nowrap">RESULTADO · DIAS ÚTEIS DE NOVEMBRO</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px">
         <sc-for list="{{ ritmo }}" as="r" hint-placeholder-count="4">
           <div style="border:1px solid var(--cs-border);border-radius:8px;padding:10px 14px;background:{{ r.bg }}">
@@ -237,14 +245,14 @@
       <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:10px;color:var(--cs-fg-muted);font-weight:600">
         <div style="display:flex;align-items:center;gap:5px"><div style="width:10px;height:10px;border-radius:2px;background:var(--cs-red)"></div>Decorrido ({{ decorridosTxt }})</div>
         <div style="display:flex;align-items:center;gap:5px"><div style="width:10px;height:10px;border-radius:2px;background:var(--cs-surface-alt);border:1px solid var(--cs-border)"></div>Restante ({{ restantes }})</div>
-        <div>19 dias úteis: 21 dias de seg a sex − feriados 02/11 (Finados) e 20/11 (Consciência Negra). 02/11 e o sábado 07/11 ficam fora dos dias úteis; os PDVs deles entram no acumulado. Sábados 14/11 e 21/11 só tiveram CODCLI 1: não são dias úteis. O feriado 20/11 teve venda: os PDVs entram no acumulado. 25/11 parcial, ainda sem venda.</div>
+        <div>19 dias úteis: 21 dias de seg a sex − feriados 02/11 (Finados) e 20/11 (Consciência Negra). 02/11 e o sábado 07/11 ficam fora dos dias úteis; os PDVs deles entram no acumulado. Sábados 14/11 e 21/11 só tiveram CODCLI 1: não são dias úteis. O feriado 20/11 teve venda: os PDVs entram no acumulado. Mês fechado: 19 de 19 dias úteis.</div>
       </div>
     </div>
 
     <div style="background:var(--cs-surface);border:1px solid var(--cs-border);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)">
       <div style="padding:12px 16px 0">
         <div style="padding:10px 14px;border:1px solid var(--cs-border);border-left:4px solid var(--cs-good);border-radius:8px;background:var(--cs-good-bg);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap">
-          <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--cs-good);font-weight:800">MELHOR DIA ATÉ AGORA · 18/11</div>
+          <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--cs-good);font-weight:800">MELHOR DIA DO MÊS · 18/11</div>
           <div style="font-size:11px;font-weight:700;color:var(--cs-fg)">33 PDVs e 70 unidades. Em volume, o maior dia é 11/11, com 183 un.</div>
         </div>
       </div>
@@ -266,7 +274,7 @@
           <div style="display:grid;grid-template-columns:1fr 1fr 1.1fr 1fr 1fr 1.2fr;gap:8px;padding:8px 16px;background:var(--cs-red-dark);font-size:11px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums">
             <div>02–24/11</div><div style="text-align:right">—</div><div style="text-align:right">{{ pdvAtual }}</div><div style="text-align:right">{{ diaTot.disp }}</div><div style="text-align:right">{{ diaTot.dsp }}</div><div style="text-align:right">{{ diaTot.fat }}</div>
           </div>
-          <div style="padding:6px 16px;font-size:10px;color:var(--cs-fg-muted)">A soma dos PDVs do dia dá {{ diaTot.pdv }} e o acumulado dá {{ pdvAtual }}: cliente que compra em mais de um dia conta uma vez só na positivação. 02/11 (feriado de Finados) e 07/11 (sábado) ficam fora dos dias úteis; os PDVs deles entram no acumulado. Sábados 14/11 e 21/11 só tiveram venda do CODCLI 1, excluída: não contam como dias úteis. O feriado 20/11 teve venda (fora dos dias úteis; PDVs no acumulado). 25/11 conta como dia útil parcial, ainda sem venda (8281 de 25/11 08:40). As vendas do CODCLI 1 CONSUMIDOR NFC-E (132 un, R$ 1.178,27) ficam fora. DISPLAYS = unidades dos 4 displays (116545, 116546, 117781, 117782): média de {{ diaTot.dspMedia }} por dia útil ({{ diaTot.dsp }} ÷ {{ diaTot.duf }} dias úteis).</div>
+          <div style="padding:6px 16px;font-size:10px;color:var(--cs-fg-muted)">A soma dos PDVs do dia dá {{ diaTot.pdv }} e o acumulado dá {{ pdvAtual }}: cliente que compra em mais de um dia conta uma vez só na positivação. 02/11 (feriado de Finados) e 07/11 (sábado) ficam fora dos dias úteis; os PDVs deles entram no acumulado. Sábados 14/11 e 21/11 só tiveram venda do CODCLI 1, excluída: não contam como dias úteis. O feriado 20/11 teve venda (fora dos dias úteis; PDVs no acumulado). Sábados 07/11 e 28/11 tiveram venda válida pequena: entram no acumulado, fora dos 19 dias úteis. Mês fechado até 30/11 (8281 de 01/12 09:24). As vendas do CODCLI 1 CONSUMIDOR NFC-E (196 un, R$ 1.724,83) ficam fora. DISPLAYS = unidades dos 4 displays (116545, 116546, 117781, 117782): média de {{ diaTot.dspMedia }} por dia útil ({{ diaTot.dsp }} ÷ {{ diaTot.duf }} dias úteis).</div>
         </div>
       </div>
     </div>
@@ -278,15 +286,15 @@
       </div>
       <sc-if value="{{ showExp }}" hint-placeholder-val="{{ true }}"><div style="margin:10px 16px 12px;padding:10px 14px;border:1px solid var(--cs-border);border-left:4px solid var(--cs-good);background:var(--cs-good-bg);border-radius:8px">
         <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--cs-good);font-weight:900">EXPRESS LIDERA</div>
-        <div style="font-size:11px;font-weight:700;margin-top:3px;line-height:1.5">178 dos 316 PDVs (56%), com 25 RCAs vendendo. Em volume: 402 unidades contra 408 do SUDOESTE.</div>
+        <div style="font-size:11px;font-weight:700;margin-top:3px;line-height:1.5">216 dos 378 PDVs (57%), com 25 RCAs vendendo. Em volume: 526 unidades contra 466 do SUDOESTE.</div>
       </div></sc-if>
       <sc-if value="{{ showSul }}" hint-placeholder-val="{{ true }}"><div style="margin:0 16px 12px;padding:10px 14px;border:1px solid var(--cs-warn);border-left:4px solid var(--cs-warn);background:var(--cs-warn-bg);border-radius:8px">
         <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--cs-warn);font-weight:900">SUL · MENOR POSITIVAÇÃO</div>
-        <div style="font-size:11px;font-weight:700;margin-top:3px;line-height:1.5">4 PDVs e 11 unidades, com 4 RCAs vendendo (1619 THIAGO, Sul; 2646 ION, Extremo Sul; 603 ROBERTO, Extremo Sul; 2597 VINICIUS, Extremo Sul). MASTER: 2 PDVs e 4 unidades, com 2 RCAs vendendo (6 JOSE; 150 AUTO ATENDIMENTO).</div>
+        <div style="font-size:11px;font-weight:700;margin-top:3px;line-height:1.5">7 PDVs e 19 unidades, com 6 RCAs vendendo (2631 JOAO, Extremo Sul; 1313 BRENO, Extremo Sul; 1619 THIAGO, Sul; 2646 ION, Extremo Sul; 603 ROBERTO, Extremo Sul; 2597 VINICIUS, Extremo Sul). MASTER: 4 PDVs e 11 unidades, com 2 RCAs vendendo (150 AUTO ATENDIMENTO; 6 JOSE).</div>
       </div></sc-if>
       <sc-if value="{{ showOeste }}" hint-placeholder-val="{{ true }}"><div style="margin:0 16px 12px;padding:10px 14px;border:1px solid var(--cs-warn);border-left:4px solid var(--cs-warn);background:var(--cs-warn-bg);border-radius:8px">
         <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--cs-warn);font-weight:900">OESTE</div>
-        <div style="font-size:11px;font-weight:700;margin-top:3px;line-height:1.5">34 PDVs e 165 unidades, com 9 RCAs vendendo.</div>
+        <div style="font-size:11px;font-weight:700;margin-top:3px;line-height:1.5">38 PDVs e 173 unidades, com 9 RCAs vendendo.</div>
       </div></sc-if>
       <div style="overflow-x:auto">
         <div style="min-width:620px">
@@ -375,7 +383,7 @@
 
     <div style="background:var(--cs-surface);border:1px solid var(--cs-border);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)">
       <div style="padding:12px 16px 8px">
-        <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--cs-red);font-weight:700;border-bottom:2px solid var(--cs-red);padding-bottom:1px;display:inline-block;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis">RCAs DA CAMPANHA · 02–24/11</div><div style="display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;border:1px solid var(--cs-border);background:var(--cs-surface-alt);color:var(--cs-fg-muted);font-size:9px;font-weight:800;letter-spacing:.5px;vertical-align:middle">8281 25/11 08:40</div>
+        <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--cs-red);font-weight:700;border-bottom:2px solid var(--cs-red);padding-bottom:1px;display:inline-block;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis">RCAs DA CAMPANHA · 02–24/11</div><div style="display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;border:1px solid var(--cs-border);background:var(--cs-surface-alt);color:var(--cs-fg-muted);font-size:9px;font-weight:800;letter-spacing:.5px;vertical-align:middle">8281 01/12 09:24</div>
         <div style="font-size:10px;color:var(--cs-fg-muted);margin-top:6px">Todos os RCAs de campo, para cobrança. Quem vendeu aparece primeiro; os demais ficam abaixo.</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
           <div style="border:1px solid var(--cs-border);border-left:4px solid var(--cs-good);border-radius:8px;padding:6px 12px;min-width:110px"><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--cs-fg-muted);font-weight:700">Venderam</div><div style="font-size:19px;font-weight:800">{{ rcaCnt.vend }}</div></div>
@@ -415,7 +423,7 @@
     </div>
 
     </sc-if>
-    <div style="font-size:10px;color:var(--cs-fg-muted);line-height:1.5">Fonte: 8281 de 25/11 08:40 · gomas 116545, 116546, 117781, 117782, 116980, 116981 · pastilhas zero 116435–116438 em todos os times · 01/11 a 30/11/2026, dados de 02 a 24/11 · somente campo · fora CODCLI 1 CONSUMIDOR NFC-E e RCA SUPERVISOR · sem ajuste manual · Ritmo atual = PDVs positivados ÷ dias úteis decorridos (13; os PDVs de 02/11 e 07/11 entram no numerador). Projeção linear = PDVs positivados até agora + ritmo atual × dias úteis restantes; não considera sazonalidade nem recompra.</div>
+    <div style="font-size:10px;color:var(--cs-fg-muted);line-height:1.5">Fonte: 8281 de 01/12 09:24 · gomas 116545, 116546, 117781, 117782, 116980, 116981 · pastilhas zero 116435–116438 em todos os times · 01/11 a 30/11/2026, dados de 02 a 30/11 (mês fechado) · somente campo · fora CODCLI 1 CONSUMIDOR NFC-E e RCA SUPERVISOR · sem ajuste manual · Campanha encerrada em 30/11. Média final = PDVs positivados ÷ 19 dias úteis (os PDVs de 02/11, 07/11, 20/11 e 28/11 entram no numerador).</div>
     </sc-if>
     <div style="display:{{ estDisplay }};flex-direction:column;gap:16px">
     <div style="background:var(--cs-surface);border:1px solid var(--cs-border);border-left:4px solid var(--cs-red);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)">
@@ -482,7 +490,7 @@
     <div style="display:{{ opDisplay }};flex-direction:column;gap:16px">
     <div style="display:flex;flex-direction:column;gap:4px">
       <div style="font-size:14px;font-weight:900;letter-spacing:.3px;color:var(--cs-fg)">OPORTUNIDADES BASE 8339 · INOVAÇÕES LINHA ZERO AÇÚCAR</div>
-      <div style="font-size:10px;color:var(--cs-fg-muted);line-height:1.5;text-wrap:pretty">Posição: 8339 e FIN.037 de 19/11 12:04 · vendas da 8281 de 25/11 08:40. Gomas = displays 116545, 116546, 117781, 117782 e fracionadas 116980, 116981 · Pastilhas = 116435 a 116438. Positivação vale por vínculo cliente × RCA: só conta para o RCA que vendeu; os outros RCAs que têm o cliente na base continuam com a oportunidade. Oportunidade = cliente da base que ainda não positivou na categoria. Liberado = saldo do limite de crédito na FIN.037 maior que zero. Ninguém sai da base: bloqueados e sem crédito ficam marcados.</div>
+      <div style="font-size:10px;color:var(--cs-fg-muted);line-height:1.5;text-wrap:pretty">Posição: 8339 e FIN.037 de 19/11 12:04 · vendas da 8281 de 01/12 09:24. Gomas = displays 116545, 116546, 117781, 117782 e fracionadas 116980, 116981 · Pastilhas = 116435 a 116438. Positivação vale por vínculo cliente × RCA: só conta para o RCA que vendeu; os outros RCAs que têm o cliente na base continuam com a oportunidade. Oportunidade = cliente da base que ainda não positivou na categoria. Liberado = saldo do limite de crédito na FIN.037 maior que zero. Ninguém sai da base: bloqueados e sem crédito ficam marcados.</div>
     </div>
     <sc-if value="{{ opCarregando }}" hint-placeholder-val="{{ false }}">
       <div style="background:var(--cs-surface);border:1px solid var(--cs-border);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05);padding:18px;font-size:12px;font-weight:700;color:var(--cs-fg-muted)">Carregando base 8339 (36.611 linhas)…</div>
@@ -569,7 +577,7 @@
           </div>
         </sc-for>
       </div>
-      <div style="padding:8px 16px;border-top:1px solid var(--cs-border);font-size:10px;color:var(--cs-fg-muted);line-height:1.5;text-wrap:pretty">Histórico Cory: bases mensais de vendas de jan a set e 8281 de outubro até 21/10 · novembro: 8281 de 25/11 08:40. Outubro só tem vendas até 21/10 e novembro até 24/11, então quem comprou só de 22 a 31/10 pode aparecer como sem histórico recente.</div>
+      <div style="padding:8px 16px;border-top:1px solid var(--cs-border);font-size:10px;color:var(--cs-fg-muted);line-height:1.5;text-wrap:pretty">Histórico Cory: bases mensais de vendas de jan a set e 8281 de outubro até 21/10 · novembro: 8281 de 01/12 09:24. Outubro só tem vendas até 21/10 e novembro até 24/11, então quem comprou só de 22 a 31/10 pode aparecer como sem histórico recente.</div>
     </div>
     <div style="background:var(--cs-surface);border:1px solid var(--cs-border);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05);display:flex;flex-direction:column">
       <div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--cs-border)">
@@ -762,86 +770,88 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const META = 700, PDV = 316, UNID = 990, FAT = 68532.89, RCAS = 55, RCAS_GOMA = 0;
-const MIX = { soGoma: 149, soPast: 89, ambos: 78 };
-const DIA_PARCIAL = "25/11";
+const META = 700, PDV = 378, UNID = 1195, FAT = 82444.32, RCAS = 57, RCAS_GOMA = 0;
+const MIX = { soGoma: 177, soPast: 104, ambos: 97 };
+const DIA_PARCIAL = "";
 const PDV_POSICAO_ESTOQUE = 0;
-const DU_TOTAL = 19, DU_FEITOS = 16;
+const DU_TOTAL = 19, DU_FEITOS = 19;
 const DIAS_UTEIS = [3, 4, 5, 6, 9, 10, 11, 12, 13, 16, 17, 18, 19, 23, 24, 25, 26, 27, 30];
-const DIARIO = [["02/11",2,2,3,311.93,"feriado",1],["03/11",17,19,55,3496.05,null,37],["04/11",22,41,45,3128.25,null,29],["05/11",25,66,56,4082.28,null,28],["06/11",12,77,36,2257.64,null,28],["07/11",1,78,2,251.98,"sab",0],["09/11",17,95,40,2786.31,null,31],["10/11",23,117,52,3747.66,null,29],["11/11",29,146,183,12692.37,null,110],["12/11",31,177,86,5471.44,null,62],["13/11",23,200,61,4102.43,null,40],["14/11",0,null,0,null,"invalido",0],["16/11",21,221,47,3448.96,null,22],["17/11",19,237,48,3509.77,null,19],["18/11",33,264,70,5525.04,null,30],["19/11",19,283,74,4383.58,null,50],["20/11",2,285,4,311.36,"feriado",1],["21/11",0,null,0,null,"invalido",0],["23/11",12,296,27,1990.05,null,18],["24/11",22,316,101,7035.79,null,52],["25/11",0,316,0,0,null,0]];
+const DIARIO = [["02/11",2,2,3,311.93,"feriado",1],["03/11",17,19,55,3496.05,null,37],["04/11",22,41,45,3128.25,null,29],["05/11",25,66,56,4082.28,null,28],["06/11",12,77,36,2257.64,null,28],["07/11",1,78,2,251.98,"sab",0],["09/11",17,95,40,2786.31,null,31],["10/11",23,117,52,3747.66,null,29],["11/11",29,146,183,12692.37,null,110],["12/11",31,177,86,5471.44,null,62],["13/11",23,200,61,4102.43,null,40],["14/11",0,null,0,null,"invalido",0],["16/11",21,221,47,3448.96,null,22],["17/11",19,237,48,3509.77,null,19],["18/11",33,264,70,5525.04,null,30],["19/11",19,283,74,4383.58,null,50],["20/11",2,285,4,311.36,"feriado",1],["21/11",0,null,0,null,"invalido",0],["23/11",12,296,27,1990.05,null,18],["24/11",22,316,94,6651.27,null,45],["25/11",21,335,62,3721.76,null,41],["26/11",20,352,62,3965.6,null,33],["27/11",17,367,40,2993.86,null,19],["28/11",1,368,1,8.8,"sab",0],["30/11",17,378,47,3605.93,null,24]];
 const DIARIO_UT = DIARIO.filter(d => !d[5]);
 const SKUS = [
-  ["116545","ICEKISS F/MINT 6X40","DISP",146,8049.82,126,true],
-  ["116546","ICEKISS L/FRESH 6X40","DISP",117,6466.89,105,true],
-  ["117781","ICEKISS AZED MORANGO DISP","DISP",178,9916.74,131,true],
-  ["117782","ICEKISS AZED UVA DISPLAY","DISP",146,8127.07,108,true],
-  ["116980","ICEKISS FRESH MINT 40G","FRAC",0,0,0,false],
+  ["116545","ICEKISS F/MINT 6X40","DISP",149,8250.84,131,true],
+  ["116546","ICEKISS L/FRESH 6X40","DISP",144,8035.69,129,true],
+  ["117781","ICEKISS AZED MORANGO DISP","DISP",222,12430.74,162,true],
+  ["117782","ICEKISS AZED UVA DISPLAY","DISP",182,10197.52,132,true],
+  ["116980","ICEKISS FRESH MINT 40G","FRAC",7,56.74,2,true],
   ["116981","ICEKISS LYPTO FRESH 40G","FRAC",2,15.66,1,true],
-  ["116436","PAST FRESHMINT ZERO 08X12","PAST",90,10731.65,71,true],
-  ["116435","PAST XTRONG ZERO 08X12","PAST",115,13682,92,true],
-  ["116438","PAST AZED UVA 210G","PAST",95,5591.25,68,true],
-  ["116437","PAST AZED MORANGO 210G","PAST",101,5951.81,75,true]
+  ["116436","PAST FRESHMINT ZERO 08X12","PAST",104,12410.28,82,true],
+  ["116435","PAST XTRONG ZERO 08X12","PAST",138,16414.47,110,true],
+  ["116438","PAST AZED UVA 210G","PAST",124,7345.71,93,true],
+  ["116437","PAST AZED MORANGO 210G","PAST",123,7286.67,93,true]
 ];
 const GRUPOS_PROD = [["DISP","GOMA DISPLAY","#1565C0"],["FRAC","GOMA FRACIONADA","#7B1FA2"],["PAST","PASTILHA ZERO","#00838F"]];
-const EQUIPES = [["EXPRESS",178,402,30539.64,25],["SUDOESTE",98,408,25452.52,15],["OESTE",34,165,11530.82,9],["SUL",4,11,884.11,4],["MASTER",2,4,125.8,2]];
-const SUPV = [["VENDA EXPRESS SUDOESTE",true,85,182],["VENDA EXPRESS SUL",true,53,129],["SERTAO",true,48,217],["VENDA EXPRESS OESTE",true,40,91],["SUDOESTE II",true,32,101],["SUDOESTE",true,18,90],["OESTE III",true,17,126],["OESTE II",true,17,39],["EXTREMO SUL",true,3,7],["ATACADO",true,2,4],["SUL",true,1,4],["ATACADO INTERNO",true,0,0]];
+const EQUIPES = [["EXPRESS",216,526,39169.25,25],["SUDOESTE",113,466,29557.82,15],["OESTE",38,173,11973.34,9],["SUL",7,19,1561.37,6],["MASTER",4,11,182.54,2]];
+const SUPV = [["VENDA EXPRESS SUDOESTE",true,106,246],["VENDA EXPRESS SUL",true,65,176],["SERTAO",true,57,242],["VENDA EXPRESS OESTE",true,45,104],["SUDOESTE II",true,38,131],["OESTE II",true,20,45],["OESTE III",true,18,128],["SUDOESTE",true,18,93],["EXTREMO SUL",true,6,15],["ATACADO",true,4,11],["SUL",true,1,4],["ATACADO INTERNO",true,0,0]];
 const ROSTER = [["1619","THIAGO GONZAGA MACEDO","SUL","SUL"],["149","JOSE ROBERTO DOS SANTOS OLIVEIRA","SUL","SUL"],["1334","ORLANDO MATOS DOS SANTOS","SUDOESTE","SUDOESTE II"],["508","ELTON SANTOS FERREIRA","SUDOESTE","SUDOESTE II"],["968","TIAGO JOSE DOS SANTOS","SUDOESTE","SUDOESTE II"],["252","JOAO NETO GUSMAO DE SOUZA","SUDOESTE","SUDOESTE"],["2600","JEFFERSON DOS SANTOS SILVA","SUDOESTE","SUDOESTE"],["143","CELINIO SALUSTIANO PEREIRA NETO","SUDOESTE","SUDOESTE II"],["457","LUCIO LEITE COQUEIRO","SUDOESTE","SERTAO"],["2632","DIEGO RAMOS BORBA","SUDOESTE","SUDOESTE"],["1345","ARISON ROCHA DE CASTRO","OESTE","OESTE III"],["647","FABRICIO MOITINHO OLIVEIRA","SUDOESTE","SUDOESTE"],["975","JABES ALCANTARA DE FRANCA","SUL","EXTREMO SUL"],["2592","CAUE RAMOS CERQUEIRA GUIMARAES","EXPRESS","VENDA EXPRESS SUL"],["12","SAMUEL COSTA ALMEIDA","SUDOESTE","SERTAO"],["26","JOSELITO SANTOS OLIVEIRA","SUDOESTE","SUDOESTE"],["6","JOSE VALDELIRIO DE SOUSA","MASTER","ATACADO"],["1011","DANYELLE SILVA BARBOSA","EXPRESS","VENDA EXPRESS SUDOESTE"],["2593","ALEX LIMA DE SOUZA","EXPRESS","VENDA EXPRESS SUL"],["2220","VITOR CAMPOS DOS ANJOS","OESTE","OESTE II"],["207","RICARDO TEIXEIRA SANTOS","SUDOESTE","SERTAO"],["750","ANTONIO MARCIO DA SILVA BITENCOURT","SUDOESTE","SERTAO"],["2616","INARA MORENO DE LIMA","OESTE","OESTE II"],["1227","ALEX SANTOS SILVA","EXPRESS","VENDA EXPRESS SUL"],["2581","DAVID XAVIER DE ANDRADE","EXPRESS","VENDA EXPRESS SUL"],["803","TIAGO AGUIAR RIBEIRO","SUDOESTE","SERTAO"],["2618","THAIS APARECIDA RIBEIRO OLIVEIRA","OESTE","OESTE II"],["958","JOSE DOS SANTOS LIMA","EXPRESS","VENDA EXPRESS SUDOESTE"],["942","GEFERSON ALEXANDRE PRATES","EXPRESS","VENDA EXPRESS OESTE"],["1313","BRENO PORTO NEVES","SUL","EXTREMO SUL"],["1171","ROBERTO FELIPE PEREIRA BARREIROS","OESTE","OESTE II"],["603","ROBERTO MARTINS PEREIRA","SUL","EXTREMO SUL"],["232","WANDERLEY RODRIGUES DA SILVA","MASTER","ATACADO"],["2287","MARLENE ROSA RAMOS","OESTE","OESTE III"],["778","EVERTON CARVALHO DA SILVA","EXPRESS","VENDA EXPRESS SUDOESTE"],["2083","ALEX REIS BRITO","EXPRESS","VENDA EXPRESS SUDOESTE"],["2086","WERITON FREITAS","EXPRESS","VENDA EXPRESS SUL"],["1222","JOSEILTON DA CRUZ FERREIRA","OESTE","OESTE II"],["8","FRANCISCO DE ASSIS ALVES DE CARVALHO","MASTER","ATACADO"],["913","LUCIANO SANTOS DE JESUS","SUDOESTE","SERTAO"],["2","AGENOR FERREIRA DOS SANTOS","MASTER","ATACADO"],["9","GILBERTO PEREIRA DE JESUS","MASTER","ATACADO"],["1277","ADEMILSON DA ROCHA PINTO","EXPRESS","VENDA EXPRESS SUL"],["3","ELIZEU JOSE PEREIRA","MASTER","ATACADO"],["1168","MURYLLO RIBEIRO DA SILVA","OESTE","OESTE III"],["69","UILTON SANTANA LEAL","SUDOESTE","SERTAO"],["639","ELICA MARIA DA CRUZ","OESTE","OESTE II"],["2331","DAVID MATOS SILVA","SUL","EXTREMO SUL"],["1626","SIDNEI BONDEZAN","EXPRESS","VENDA EXPRESS SUL"],["1279","LUCAS CERQUEIRA SANTOS","EXPRESS","VENDA EXPRESS SUDOESTE"],["1225","CHARLES AGUIAR","EXPRESS","VENDA EXPRESS SUDOESTE"],["1278","JEOVANE DO CARMO SANTOS","EXPRESS","VENDA EXPRESS OESTE"],["585","WAGNER PAULO LEDO","EXPRESS","VENDA EXPRESS SUDOESTE"],["2613","JOAO PAULO COSTA SANTOS","EXPRESS","VENDA EXPRESS SUL"],["2597","VINICIUS MATHEUS DOS SANTOS CHAVES","SUL","EXTREMO SUL"],["2621","VINICIUS MIRANDA MARTINS","EXPRESS","VENDA EXPRESS OESTE"],["905","LUIS HENRIQUE OLIVEIRA","EXPRESS","VENDA EXPRESS SUDOESTE"],["877","RINALDO SOUSA DO NASCIMENTO","MASTER","ATACADO"],["967","ELIAS SANTOS AGUIAR","EXPRESS","VENDA EXPRESS SUDOESTE"],["620","ANTONIO AUGUSTO DE ARAUJO","MASTER","ATACADO"],["65","CAIQUE THAILAN SOUZA DA SILVA","SUL","SUL"],["2363","MARIANA DOS SANTOS","EXPRESS","VENDA EXPRESS OESTE"],["1475","THALES NERY DA SILVA","EXPRESS","VENDA EXPRESS OESTE"],["1600","EDUARDA SILVA OLIVEIRA","TELEVENDAS","TELEVENDAS CABRAL E SOUSA"],["2572","ATANAAN GUSMAO SOUSA","EXPRESS","VENDA EXPRESS OESTE"],["1350","ADENILDE ALVES FERREIRA","EXPRESS","VENDA EXPRESS OESTE"],["607","MARCIO VINICIUS COSTA BRITO","MASTER","ATACADO"],["1341","ANDREILTON OLIVEIRA","EXPRESS","VENDA EXPRESS OESTE"],["2636","JOAO PEDRO SANTOS ROSENO SILVA","OESTE","OESTE III"],["2374","CLAUDIO QUEIROZ SANTOS","MASTER","ATACADO"],["693","ADENILTON CORREIA SILVA","OESTE","OESTE III"],["150","AUTO ATENDIMENTO","MASTER","ATACADO"],["2646","ION COSTA DA SILVA","SUL","EXTREMO SUL"]];
 const VENDEU_SEM_NUM = [];
 const LISTA_COMPLETA = true;
 const RCAS_LIST = [
-  ["778","EVERTON CARVALHO DA SILVA - DIST EXPRESS","EXPRESS",25,49],
-  ["803","TIAGO AGUIAR RIBEIRO","SUDOESTE",16,97],
-  ["958","JOSE DOS SANTOS LIMA - DIST EXPRESS","EXPRESS",13,23],
-  ["2086","WERITON FREITAS - DIST EXPRESS","EXPRESS",12,49],
-  ["968","TIAGO JOSE DOS SANTOS","SUDOESTE",11,34],
-  ["1225","CHARLES AGUIAR - DIST EXPRESS","EXPRESS",10,20],
-  ["2581","DAVID XAVIER DE ANDRADE - DIST EXPRESS","EXPRESS",10,19],
-  ["2616","INARA MORENO DE LIMA","OESTE",10,14],
-  ["1334","ORLANDO MATOS DOS SANTOS","SUDOESTE",9,28],
-  ["750","ANTONIO MARCIO DA SILVA BITENCOURT","SUDOESTE",9,27],
-  ["508","ELTON SANTOS FERREIRA","SUDOESTE",9,22],
+  ["778","EVERTON CARVALHO DA SILVA - DIST EXPRESS","EXPRESS",26,50],
+  ["803","TIAGO AGUIAR RIBEIRO","SUDOESTE",18,103],
+  ["958","JOSE DOS SANTOS LIMA - DIST EXPRESS","EXPRESS",17,29],
+  ["2086","WERITON FREITAS - DIST EXPRESS","EXPRESS",15,73],
+  ["968","TIAGO JOSE DOS SANTOS","SUDOESTE",14,41],
+  ["1225","CHARLES AGUIAR - DIST EXPRESS","EXPRESS",13,42],
+  ["2581","DAVID XAVIER DE ANDRADE - DIST EXPRESS","EXPRESS",12,24],
+  ["2083","ALEX REIS BRITO - DIST EXPRESS","EXPRESS",12,19],
+  ["2616","INARA MORENO DE LIMA","OESTE",12,17],
+  ["1011","DANYELLE SILVA BARBOSA - DIST EXPRESS","EXPRESS",11,49],
+  ["750","ANTONIO MARCIO DA SILVA BITENCOURT","SUDOESTE",11,37],
+  ["508","ELTON SANTOS FERREIRA","SUDOESTE",11,28],
+  ["1334","ORLANDO MATOS DOS SANTOS","SUDOESTE",9,41],
+  ["1277","ADEMILSON DA ROCHA PINTO - DIST EXPRESS","EXPRESS",9,30],
+  ["2363","MARIANA DOS SANTOS - DIST EXPRESS","EXPRESS",9,22],
+  ["1345","ARISON ROCHA DE CASTRO","OESTE",9,21],
   ["2592","CAUE RAMOS CERQUEIRA GUIMARAES","EXPRESS",9,16],
-  ["1345","ARISON ROCHA DE CASTRO","OESTE",8,19],
-  ["2363","MARIANA DOS SANTOS - DIST EXPRESS","EXPRESS",8,18],
-  ["2083","ALEX REIS BRITO - DIST EXPRESS","EXPRESS",8,14],
+  ["905","LUIS HENRIQUE OLIVEIRA - DIST EXPRESS","EXPRESS",8,23],
+  ["69","UILTON SANTANA LEAL","SUDOESTE",8,13],
   ["2632","DIEGO RAMOS BORBA","SUDOESTE",7,34],
+  ["585","WAGNER PAULO LEDO - DIST EXPRESS","EXPRESS",7,17],
   ["2621","VINICIUS MIRANDA MARTINS","EXPRESS",7,15],
+  ["1626","SIDNEI BONDEZAN - DIST EXPRESS","EXPRESS",7,14],
+  ["967","ELIAS SANTOS AGUIAR - DIST EXPRESS","EXPRESS",7,10],
+  ["2593","ALEX LIMA DE SOUZA","EXPRESS",7,10],
   ["1475","THALES NERY DA SILVA - DIST EXPRESS","EXPRESS",7,8],
   ["647","FABRICIO MOITINHO OLIVEIRA","SUDOESTE",6,43],
-  ["1011","DANYELLE SILVA BARBOSA - DIST EXPRESS","EXPRESS",6,28],
+  ["207","RICARDO TEIXEIRA SANTOS","SUDOESTE",6,35],
   ["457","LUCIO LEITE COQUEIRO","SUDOESTE",6,27],
-  ["905","LUIS HENRIQUE OLIVEIRA - DIST EXPRESS","EXPRESS",6,20],
-  ["1277","ADEMILSON DA ROCHA PINTO - DIST EXPRESS","EXPRESS",6,17],
   ["1278","JEOVANE DO CARMO SANTOS - DIST EXPRESS","EXPRESS",6,14],
-  ["1626","SIDNEI BONDEZAN - DIST EXPRESS","EXPRESS",6,13],
-  ["585","WAGNER PAULO LEDO - DIST EXPRESS","EXPRESS",6,12],
-  ["967","ELIAS SANTOS AGUIAR - DIST EXPRESS","EXPRESS",6,9],
-  ["2593","ALEX LIMA DE SOUZA","EXPRESS",6,8],
   ["12","SAMUEL COSTA ALMEIDA","SUDOESTE",5,15],
-  ["69","UILTON SANTANA LEAL","SUDOESTE",5,9],
+  ["942","GEFERSON ALEXANDRE PRATES - DIST EXPRESS","EXPRESS",5,14],
   ["1279","LUCAS CERQUEIRA SANTOS - DIST EXPRESS","EXPRESS",5,7],
-  ["207","RICARDO TEIXEIRA SANTOS","SUDOESTE",4,30],
   ["1341","ANDREILTON OLIVEIRA - DIST EXPRESS","EXPRESS",4,23],
+  ["143","CELINIO SALUSTIANO PEREIRA NETO","SUDOESTE",4,21],
   ["1168","MURYLLO RIBEIRO DA SILVA","OESTE",4,16],
   ["1350","ADENILDE ALVES FERREIRA - DIST EXPRESS","EXPRESS",4,5],
-  ["143","CELINIO SALUSTIANO PEREIRA NETO","SUDOESTE",3,17],
   ["2220","VITOR CAMPOS DOS ANJOS","OESTE",3,16],
   ["913","LUCIANO SANTOS DE JESUS","SUDOESTE",3,12],
-  ["2600","JEFFERSON DOS SANTOS SILVA","SUDOESTE",3,8],
-  ["942","GEFERSON ALEXANDRE PRATES - DIST EXPRESS","EXPRESS",3,7],
+  ["2600","JEFFERSON DOS SANTOS SILVA","SUDOESTE",3,11],
+  ["150","AUTO ATENDIMENTO","MASTER",3,9],
+  ["639","ELICA MARIA DA CRUZ","OESTE",3,7],
+  ["1227","ALEX SANTOS SILVA - DIST EXPRESS","EXPRESS",3,5],
   ["693","ADENILTON CORREIA SILVA","OESTE",3,4],
+  ["2613","JOAO PAULO COSTA SANTOS","EXPRESS",3,4],
+  ["2572","ATANAAN GUSMAO SOUSA - DIST EXPRESS","EXPRESS",3,3],
   ["2287","MARLENE ROSA RAMOS","OESTE",2,87],
   ["252","JOAO NETO GUSMAO DE SOUZA","SUDOESTE",2,5],
-  ["639","ELICA MARIA DA CRUZ","OESTE",2,4],
-  ["1227","ALEX SANTOS SILVA - DIST EXPRESS","EXPRESS",2,4],
-  ["2613","JOAO PAULO COSTA SANTOS","EXPRESS",2,3],
+  ["2631","JOAO GUILHERME MOREIRA FREITAS","SUL",2,3],
+  ["1313","BRENO PORTO NEVES","SUL",1,5],
   ["1171","ROBERTO FELIPE PEREIRA BARREIROS","OESTE",1,4],
   ["1619","THIAGO GONZAGA MACEDO","SUL",1,4],
   ["2646","ION COSTA DA SILVA","SUL",1,4],
   ["6","JOSE VALDELIRIO DE SOUSA","MASTER",1,2],
-  ["150","AUTO ATENDIMENTO","MASTER",1,2],
   ["603","ROBERTO MARTINS PEREIRA","SUL",1,2],
-  ["2572","ATANAAN GUSMAO SOUSA - DIST EXPRESS","EXPRESS",1,1],
   ["2597","VINICIUS MATHEUS DOS SANTOS CHAVES","SUL",1,1],
   ["2618","THAIS APARECIDA RIBEIRO OLIVEIRA","OESTE",1,1]
 ];
@@ -851,7 +861,7 @@ const SEM_GOMA = [];
 const TOP_SEM = [];
 const EST_POS = "16/11 10:25";
 const ESTOQUE = [["116545","ICEKISS F/MINT 6X40","DISP",192,75,172],["116546","ICEKISS L/FRESH 6X40","DISP",284,92,172],["117781","ICEKISS AZED MORANGO DISP","DISP",170,0,164],["117782","ICEKISS AZED UVA DISPLAY","DISP",253,0,166],["116980","ICEKISS FRESH MINT 40G","FRAC",null,null,null],["116981","ICEKISS LYPTO FRESH 40G","FRAC",null,null,null],["116435","PAST XTRONG ZERO 08X12","PAST",268,22,221],["116436","PAST FRESHMINT ZERO 08X12","PAST",260,6,232],["116437","PAST AZED MORANGO 210G","PAST",475,9,169],["116438","PAST AZED UVA 210G","PAST",522,20,171]];
-const RCA_SUP = {"2":"ATACADO","3":"ATACADO","6":"ATACADO","8":"ATACADO","9":"ATACADO","12":"SERTAO","26":"SUDOESTE","65":"SUL","69":"SERTAO","143":"SUDOESTE II","149":"SUL","150":"ATACADO","207":"SERTAO","232":"ATACADO","252":"SUDOESTE","429":"SUDOESTE","457":"SERTAO","508":"SUDOESTE II","585":"VENDA EXPRESS SUDOESTE","603":"EXTREMO SUL","607":"ATACADO","620":"ATACADO","639":"OESTE II","647":"SUDOESTE","693":"OESTE III","750":"SERTAO","769":"ATACADO INTERNO","778":"VENDA EXPRESS SUDOESTE","803":"SERTAO","877":"ATACADO","905":"VENDA EXPRESS SUDOESTE","913":"SERTAO","932":"SUL","942":"VENDA EXPRESS OESTE","958":"VENDA EXPRESS SUDOESTE","967":"VENDA EXPRESS SUDOESTE","968":"SUDOESTE II","975":"EXTREMO SUL","984":"SERTAO","1011":"VENDA EXPRESS SUDOESTE","1168":"OESTE III","1171":"OESTE II","1222":"OESTE II","1225":"VENDA EXPRESS SUDOESTE","1227":"VENDA EXPRESS SUL","1271":"OESTE III","1277":"VENDA EXPRESS SUL","1278":"VENDA EXPRESS OESTE","1279":"VENDA EXPRESS SUDOESTE","1303":"SUDOESTE II","1313":"EXTREMO SUL","1334":"SUDOESTE II","1341":"VENDA EXPRESS OESTE","1345":"OESTE III","1350":"VENDA EXPRESS OESTE","1475":"VENDA EXPRESS OESTE","1600":"TELEVENDAS CABRAL E SOUSA","1619":"SUL","1626":"VENDA EXPRESS SUL","2083":"VENDA EXPRESS SUDOESTE","2086":"VENDA EXPRESS SUL","2220":"OESTE II","2223":"SUL","2287":"OESTE III","2331":"EXTREMO SUL","2363":"VENDA EXPRESS OESTE","2374":"ATACADO","2558":"SERTAO","2561":"SERTAO","2572":"VENDA EXPRESS OESTE","2581":"VENDA EXPRESS SUL","2592":"VENDA EXPRESS SUL","2593":"VENDA EXPRESS SUL","2597":"EXTREMO SUL","2600":"SUDOESTE","2613":"VENDA EXPRESS SUL","2616":"OESTE II","2618":"OESTE II","2621":"VENDA EXPRESS OESTE","2632":"SUDOESTE","2633":"SUDOESTE II","2636":"OESTE III","2646":"EXTREMO SUL"};
+const RCA_SUP = {"2":"ATACADO","3":"ATACADO","6":"ATACADO","8":"ATACADO","9":"ATACADO","12":"SERTAO","26":"SUDOESTE","65":"SUL","69":"SERTAO","143":"SUDOESTE II","149":"SUL","150":"ATACADO","207":"SERTAO","232":"ATACADO","252":"SUDOESTE","429":"SUDOESTE","457":"SERTAO","508":"SUDOESTE II","585":"VENDA EXPRESS SUDOESTE","603":"EXTREMO SUL","607":"ATACADO","620":"ATACADO","639":"OESTE II","647":"SUDOESTE","693":"OESTE III","750":"SERTAO","769":"ATACADO INTERNO","778":"VENDA EXPRESS SUDOESTE","803":"SERTAO","877":"ATACADO","905":"VENDA EXPRESS SUDOESTE","913":"SERTAO","932":"SUL","942":"VENDA EXPRESS OESTE","958":"VENDA EXPRESS SUDOESTE","967":"VENDA EXPRESS SUDOESTE","968":"SUDOESTE II","975":"EXTREMO SUL","984":"SERTAO","1011":"VENDA EXPRESS SUDOESTE","1168":"OESTE III","1171":"OESTE II","1222":"OESTE II","1225":"VENDA EXPRESS SUDOESTE","1227":"VENDA EXPRESS SUL","1271":"OESTE III","1277":"VENDA EXPRESS SUL","1278":"VENDA EXPRESS OESTE","1279":"VENDA EXPRESS SUDOESTE","1303":"SUDOESTE II","1313":"EXTREMO SUL","1334":"SUDOESTE II","1341":"VENDA EXPRESS OESTE","1345":"OESTE III","1350":"VENDA EXPRESS OESTE","1475":"VENDA EXPRESS OESTE","1600":"TELEVENDAS CABRAL E SOUSA","1619":"SUL","1626":"VENDA EXPRESS SUL","2083":"VENDA EXPRESS SUDOESTE","2086":"VENDA EXPRESS SUL","2220":"OESTE II","2223":"SUL","2287":"OESTE III","2331":"EXTREMO SUL","2363":"VENDA EXPRESS OESTE","2374":"ATACADO","2558":"SERTAO","2561":"SERTAO","2572":"VENDA EXPRESS OESTE","2581":"VENDA EXPRESS SUL","2592":"VENDA EXPRESS SUL","2593":"VENDA EXPRESS SUL","2597":"EXTREMO SUL","2600":"SUDOESTE","2613":"VENDA EXPRESS SUL","2616":"OESTE II","2618":"OESTE II","2621":"VENDA EXPRESS OESTE","2631":"EXTREMO SUL","2632":"SUDOESTE","2633":"SUDOESTE II","2636":"OESTE III","2646":"EXTREMO SUL"};
 const SUPS = {"MASTER":["ATACADO","ATACADO INTERNO"],"SUDOESTE":["SERTAO","SUDOESTE","SUDOESTE II"],"SUL":["EXTREMO SUL","SUL"],"EXPRESS":["VENDA EXPRESS OESTE","VENDA EXPRESS SUDOESTE","VENDA EXPRESS SUL"],"OESTE":["OESTE II","OESTE III"]};
 const EQ_PDV = EQUIPES.reduce((a, q) => a + q[1], 0);
 const supDe = cod => RCA_SUP[String(cod).split(" ")[0]] || "";
@@ -1111,17 +1121,17 @@ class Component extends DCLogic {
       ritmoAtualFmt: d1(ritmoAtual), ritmoNecFmt: ritmoNec === null ? "—" : d1(ritmoNec), ritmoPctNec: ritmoNec === null ? "—" : Math.round(ritmoAtual / ritmoNec * 100) + "%", necFrase: ritmoNec === null ? "Campanha encerrada em 30/11. Faltaram " + n(META - PDV) + " PDVs para chegar a 700." : "Para chegar a 700 é preciso positivar " + d1(ritmoNec) + " PDVs novos por dia útil nos " + restantes + " dias úteis restantes.",
       skuPdvLinhas: n(SKUS.reduce((a, s) => a + s[5], 0)), duFeitos: DU_FEITOS, decorridosTxt: DIAS_UTEIS.slice(0, DU_FEITOS).map(d => String(d).padStart(2, "0")).join(", "), projFmt: n(proj), projPct: d1(proj / META * 100) + "%", restantes,
       kpis: [
-        { label: "PDVs positivados", valor: n(kP), sub: (eq ? eq + " · " : "") + "de " + n(META) + " da meta · 02/11 a 24/11", cor: "var(--cs-red)" },
-        { label: "Faturamento", valor: brl(kF), sub: (eq ? eq + " · " : "") + "goma + pastilha zero · 02/11 a 24/11", cor: "var(--cs-red-dark)" },
+        { label: "PDVs positivados", valor: n(kP), sub: (eq ? eq + " · " : "") + "de " + n(META) + " da meta · 02/11 a 30/11", cor: "var(--cs-red)" },
+        { label: "Faturamento", valor: brl(kF), sub: (eq ? eq + " · " : "") + "goma + pastilha zero · 02/11 a 30/11", cor: "var(--cs-red-dark)" },
         { label: "Ticket / PDV", valor: kP ? brl(kF / kP) : "—", sub: "faturamento ÷ PDVs positivados", cor: "#059669" },
         { label: "Unidades vendidas", valor: n(kD), sub: "goma + pastilha zero", cor: "#1565C0" },
         { label: "RCAs vendendo", valor: n(kR), sub: (eq ? "na equipe " + eq + " · " : "") + "goma ou pastilha zero", cor: "var(--cs-fg-muted)" }
       ],
       ritmo: [
-        { label: "Dias úteis", valor: DU_FEITOS + " de " + DU_TOTAL, sub: restantes + " restantes", bg: "var(--cs-surface)", fg: "var(--cs-fg)" },
-        { label: "Ritmo atual", valor: d1(ritmoAtual) + " PDVs/dia útil", sub: n(PDV) + " PDVs ÷ " + DU_FEITOS + " dias úteis decorridos", bg: "var(--cs-bad-bg)", fg: "var(--cs-bad)" },
-        { label: "Ritmo necessário", valor: ritmoNec === null ? "— campanha encerrada" : d1(ritmoNec) + " PDVs/dia útil", sub: ritmoNec === null ? "faltaram " + n(META - PDV) + " PDVs · 0 dias úteis restantes" : n(META - PDV) + " PDVs ÷ " + restantes + " dias úteis restantes", bg: "var(--cs-surface)", fg: "var(--cs-fg)" },
-        { label: "Projeção linear", valor: n(proj) + " PDVs", sub: d1(proj / META * 100) + "% da meta" + (restantes > 0 ? ", se o ritmo atual se mantiver" : " · resultado final"), bg: "var(--cs-warn-bg)", fg: "var(--cs-warn)" }
+        { label: "Dias úteis", valor: DU_FEITOS + " de " + DU_TOTAL, sub: "mês encerrado em 30/11", bg: "var(--cs-surface)", fg: "var(--cs-fg)" },
+        { label: "Média final", valor: d1(ritmoAtual) + " PDVs/dia útil", sub: n(PDV) + " PDVs ÷ " + DU_FEITOS + " dias úteis", bg: "var(--cs-bad-bg)", fg: "var(--cs-bad)" },
+        { label: "Resultado final", valor: n(PDV) + " de " + n(META) + " PDVs", sub: ritmoNec === null ? "faltaram " + n(META - PDV) + " PDVs" : n(META - PDV) + " PDVs ÷ " + restantes + " dias úteis restantes", bg: "var(--cs-surface)", fg: "var(--cs-fg)" },
+        { label: "% da meta", valor: d1(PDV / META * 100) + "%", sub: "campanha encerrada · sem projeção", bg: "var(--cs-warn-bg)", fg: "var(--cs-warn)" }
       ],
       dias: DIAS_UTEIS.map((d, i) => {
         const feito = i < DU_FEITOS;
@@ -1174,7 +1184,7 @@ class Component extends DCLogic {
       supv: SUPV.filter(s => (!eq || (SUPS[eq] || []).includes(s[0])) && (!sup || s[0] === sup)).map((s, k) => ({ nome: "DIST. " + s[0], ger: Object.keys(SUPS).find(g => SUPS[g].includes(s[0])) || "", cor: EQ_COR[Object.keys(SUPS).find(g => SUPS[g].includes(s[0]))] || "var(--cs-fg-muted)", past: s[1] ? "SIM" : "não", pastCor: s[1] ? "var(--cs-red)" : "var(--cs-fg-muted)", pastBg: s[1] ? "var(--cs-bad-bg)" : "var(--cs-surface-alt)", pdv: n(s[2]), un: n(s[3]), bg: k % 2 ? "var(--cs-surface-alt-2)" : "var(--cs-surface)" })),
       supvTot: (() => { const f = SUPV.filter(s => (!eq || (SUPS[eq] || []).includes(s[0])) && (!sup || s[0] === sup)); return { pdv: n(f.reduce((a, s) => a + s[2], 0)), un: n(f.reduce((a, s) => a + s[3], 0)) }; })(),
       showExp: !eq || eq === "EXPRESS", showSud: !eq || eq === "SUDOESTE",
-      showSul: !eq || eq === "SUL", showOeste: !eq || eq === "OESTE", notaParcial: "8281 de 25/11 08:40 · dados de 02/11 a 24/11: " + RCAS + " RCAs com venda, todos identificados. A lista soma " + n(RCAS_LIST.reduce((a, x) => a + x[3], 0)) + " PDVs e " + n(RCAS_LIST.reduce((a, x) => a + x[4], 0)) + " un; os cards somam " + n(PDV) + " PDVs e " + n(UNID) + " un.",
+      showSul: !eq || eq === "SUL", showOeste: !eq || eq === "OESTE", notaParcial: "8281 de 01/12 09:24 · dados de 02/11 a 30/11: " + RCAS + " RCAs com venda, todos identificados. A lista soma " + n(RCAS_LIST.reduce((a, x) => a + x[3], 0)) + " PDVs e " + n(RCAS_LIST.reduce((a, x) => a + x[4], 0)) + " un; os cards somam " + n(PDV) + " PDVs e " + n(UNID) + " un.",
       limparEq: () => this.setState({ eq: null, sup: null }), todasBg: eq ? "var(--cs-surface)" : "var(--cs-red)", todasFg: eq ? "var(--cs-fg-dim)" : "#fff", todasBorder: eq ? "var(--cs-border)" : "var(--cs-red)",
       eqPills: EQUIPES.map(q => { const on = eq === q[0], c = EQ_COR[q[0]]; return { nome: q[0], onSelect: () => this.setState({ eq: on ? null : q[0], sup: null }), bg: on ? c : "var(--cs-surface)", fg: on ? "#fff" : "var(--cs-fg-dim)", border: on ? c : "var(--cs-border)" }; }),
       todosSupBg: sup ? "var(--cs-surface)" : "var(--cs-fg)", todosSupFg: sup ? "var(--cs-fg-dim)" : "#fff", todosSupBorder: sup ? "var(--cs-border)" : "var(--cs-fg)",
