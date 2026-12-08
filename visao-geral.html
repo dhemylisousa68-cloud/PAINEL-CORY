@@ -106,7 +106,7 @@ td.w{white-space:normal;min-width:200px}
   <div class="filters">
     <div class="f"><label>Razão social</label><select id="fz"><option value="all">Todas</option><option value="13">13 · Cory Balas</option><option value="14">14 · Cory Cobertos</option></select></div>
     <div class="f"><label>Gerência</label><select id="fg"></select></div>
-    <div class="f"><label>Supervisor</label><select id="fs"></select></div>
+    <div class="f"><label>Supervisão</label><select id="fs"></select></div>
     <div class="f" style="flex:2 1 240px"><label>RCA</label><select id="fr"></select></div>
     <div class="f"><label>Dia</label><select id="fd"></select></div>
     <button class="clear" id="fc">Limpar filtros</button>
@@ -257,15 +257,16 @@ const PAL=['#E30613','#E30613','#E30613','#E30613','#E30613','#E30613','#E30613'
 const SUPG={'DIST. SUDOESTE':'DOUGLAS RODRIGUES','DIST. SUDOESTE II':'MATEUS','DIST. SERTAO':'JOAO PEDRO','DIST. SUL':'JOSE JUNIOR','DIST. EXTREMO SUL':'ANISIO NEPOMUCENO','DIST. VENDA EXPRESS SUL':'REINALDO MALTA','DIST. VENDA EXPRESS SUDOESTE':'WALLAS','DIST. VENDA EXPRESS OESTE':'MARLISON','DIST. OESTE II':'DYOGO GOMES','DIST. OESTE III':'JORGE','CABRAL E SOUSA':'GRUPO'};
 const ATC={'620':'MASTER - LAFAETE','877':'MASTER - LAFAETE','232':'MASTER - LAFAETE','1181':'MASTER - LAFAETE','2028':'MASTER - LAFAETE','607':'MASTER - LAFAETE','150':'CHECK OUT','3':'BALCAO - LAFAETE','8':'BALCAO - LAFAETE','9':'BALCAO - LAFAETE','6':'BALCAO - LAFAETE','2':'BALCAO - LAFAETE'};
 const NAOCAMPO=new Set(['1001','150','842','2028','1181','929','843','884','2385','2077','2391','2023','1177','769']);
+const GER=g=>/^ATACADO/.test(g)?'ATACADO':/EXPRESS/.test(g)&&/^DIST/.test(g)?'EXPRESS':/SUDOESTE|SERTAO/.test(g)?'SUDOESTE':/EXTREMO SUL|^DIST\. SUL/.test(g)?'SUL':/OESTE/.test(g)?'OESTE':/TELEVENDAS/.test(g)?'TELEVENDAS':'OUTROS';
 const ROWS=[];
 RAW.forEach(l=>{const [cod,rca,ger,v13,p13,v14,p14]=l.split(';');const sup=ger==='ATACADO'?(ATC[cod]||'BALCAO - LAFAETE'):(SUPG[ger]||ger);
- if(parseFloat(v13)>0)ROWS.push({cod,rca,ger,sup,rz:'13',v:parseFloat(v13),c:parseInt(p13)});
- if(parseFloat(v14)>0)ROWS.push({cod,rca,ger,sup,rz:'14',v:parseFloat(v14),c:parseInt(p14)})});
+ if(parseFloat(v13)>0)ROWS.push({cod,rca,ger:GER(ger),sup,rz:'13',v:parseFloat(v13),c:parseInt(p13)});
+ if(parseFloat(v14)>0)ROWS.push({cod,rca,ger:GER(ger),sup,rz:'14',v:parseFloat(v14),c:parseInt(p14)})});
 const META=1293000,POSM=3959,TOTAL=912586.14,POS=1205;
 const S={rz:'all',g:'all',s:'all',r:'all',d:'all'};
 const uniq=a=>[...new Set(a)].sort((x,y)=>x.localeCompare(y,'pt-BR'));
 const fill=(id,opts,first)=>{$(id).innerHTML=`<option value="all">${first}</option>`+opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')};
-fill('fg',uniq(ROWS.map(r=>r.ger)).map(x=>[x,x]),'Todas');
+fill('fg',['ATACADO','SUDOESTE','EXPRESS','SUL','OESTE','TELEVENDAS','OUTROS'].filter(g=>ROWS.some(r=>r.ger===g)).map(x=>[x,x]),'Todas');
 fill('fs',uniq(ROWS.map(r=>r.sup)).map(x=>[x,x]),'Todos');
 const seen=new Set(),ro=[];ROWS.forEach(r=>{const k=r.cod+'|'+r.rca;if(!seen.has(k)){seen.add(k);ro.push([k,r.cod+' · '+r.rca])}});ro.sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'));
 fill('fr',ro,'Todos');
@@ -331,7 +332,7 @@ function render(){
   // tabela
   const mxv=F.length?F[0].v:1;
   $('subt').textContent=`${F.length} linhas · RCA de campo (sem checkout, auto atendimento e supervisores) · ordenado por valor${dayOn?' · o filtro de dia afeta só os cartões de venda':''}`;
-  $('tb').innerHTML=`<thead><tr><th>#</th><th>RCA</th><th>Gerência</th><th>Supervisor</th><th>Razão</th><th class="n">Valor</th><th>Peso</th><th class="n">Clientes</th></tr></thead><tbody>`+F.map((r,i)=>`<tr><td>${i+1}</td><td class="w">${r.rca} <small style="color:var(--ink2)">${r.cod}</small></td><td>${r.ger}</td><td>${r.sup}</td><td><span class="tag" style="background:${r.rz==='13'?'#C4000F':'#6B3A2A'}">${r.rz==='13'?'13 · Balas':'14 · Cobertos'}</span></td><td class="n"><b>${brl(r.v)}</b></td><td><div class="ib"><i style="width:${r.v/mxv*100}%;background:${r.rz==='13'?'#C4000F':'#6B3A2A'}"></i></div></td><td class="n">${n0(r.c)}</td></tr>`).join('')+'</tbody>';
+  $('tb').innerHTML=`<thead><tr><th>#</th><th>RCA</th><th>Gerência</th><th>Supervisão</th><th>Razão</th><th class="n">Valor</th><th>Peso</th><th class="n">Clientes</th></tr></thead><tbody>`+F.map((r,i)=>`<tr><td>${i+1}</td><td class="w">${r.rca} <small style="color:var(--ink2)">${r.cod}</small></td><td>${r.ger}</td><td>${r.sup}</td><td><span class="tag" style="background:${r.rz==='13'?'#C4000F':'#6B3A2A'}">${r.rz==='13'?'13 · Balas':'14 · Cobertos'}</span></td><td class="n"><b>${brl(r.v)}</b></td><td><div class="ib"><i style="width:${r.v/mxv*100}%;background:${r.rz==='13'?'#C4000F':'#6B3A2A'}"></i></div></td><td class="n">${n0(r.c)}</td></tr>`).join('')+'</tbody>';
 }
 render();
 </script>
